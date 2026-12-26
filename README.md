@@ -102,3 +102,7 @@ Monthly candidate volume = volume × eligible share × effective adoption. Adopt
 ## Portfolio integrity
 
 This independent project was built with AI assistance. All fixtures, scores, business volumes, owner roles, budgets and outcomes are synthetic. No real employer code, data, confidential documents, credentials, employee records or customer records are included. No model or network call, persistent storage, employee scoring or automated decision is implemented. A production system would require secure identity and data handling, qualified legal/security/privacy review, monitored integration, robust validation and accountable human decisions.
+
+## Visual assets
+
+Project-specific vector artwork, SVG navigation icons, favicons and social preview graphics are maintained in the central [portfolio assets directory](https://github.com/liamwjeyre/liamwjeyre.github.io/tree/main/assets). The published project uses the sibling <code>../assets/</code> path on GitHub Pages; for a fully offline visual preview, place that directory alongside the cloned project folder (the application logic remains independent of the artwork).
