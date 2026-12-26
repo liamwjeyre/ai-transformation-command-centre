@@ -5,19 +5,15 @@ Liam Worthington-Eyre | Independent, AI-assisted portfolio prototype
 
 [Open the interactive demonstration](https://liamwjeyre.github.io/ai-transformation-command-centre/)
 
-## Personal project case study
+## Starting with the people and the work
 
-[Read the full case study](https://liamwjeyre.github.io/ai-transformation-command-centre/case-study.html) · [Open the interactive prototype](https://liamwjeyre.github.io/ai-transformation-command-centre/)
+My interest in AI adoption comes from introducing internal tools to people who have real work to get through. A promising solution is only useful if colleagues can adopt it, someone owns it and the organisation knows how to support it.
 
-**Make AI adoption an accountable business transformation.**
+This dashboard lets me explain how I would run a small transformation portfolio: rank the opportunities, look at team readiness, identify the controls that are missing and plan a 90-day rollout. The gate and the priority score are deliberately separate. A popular or high-value idea cannot jump the queue if it is not safe to test.
 
-- **Business problem:** Useful ideas can remain isolated when there is no consistent way to assess value, readiness, risk or ownership. Equally, a high-potential initiative may be rolled out before teams, processes or controls are prepared.
-- **Experience informing the design:** I have developed eight internal AI-enabled solutions used across multiple lines of business at Shopify. This has shaped my interest in adoption beyond a single team. My previous experience covering multiple teams during staffing gaps and my postgraduate digital transformation studies inform the operating-model perspective. The lab is a proposed portfolio framework, not a claim that I have already owned an enterprise-wide transformation programme.
-- **Solution decision:** I separated weighted prioritisation from non-negotiable governance gates. A high score cannot bypass data, accountability, quality or oversight requirements. Readiness is evaluated as a team/process capability, while the roadmap connects baseline discovery, controlled pilot, training, review and a scale-or-stop decision.
-- **Enterprise implementation proposal:** Establish a cross-functional sponsor group, define ownership and collect use cases with baseline data and delivery hypotheses. Run a prioritisation and readiness workshop; identify dependencies, change champions, affected roles and control requirements. Use a 90-day staged roadmap to test a narrow initiative, support its users and reconcile quality, adoption and costs before a documented scale-or-stop decision.
-- **Success measures:** Adoption, Operational outcomes, Delivery readiness, Benefit realisation.
+The fictional portfolio contains eight initiatives across five departments. Three are eligible for human pilot review, five are held and average readiness is 67.2%. These are example assumptions, not an actual enterprise programme that I owned.
 
-**Prototype evidence (not production results):** The prototype models eight fictional initiatives in five departments. Three are initially eligible for human pilot review and five are held; 67.2% is the modelled average readiness. All scores, cost and capacity scenarios are synthetic and no deployment approval or realised outcome is represented.
+[Read the case study](https://liamwjeyre.github.io/ai-transformation-command-centre/case-study.html) · [Try the demo](https://liamwjeyre.github.io/ai-transformation-command-centre/)
 
 ## Business objective
 
@@ -85,7 +81,7 @@ The local engine tests pass. For optional UI testing, provide Playwright and its
 
 ## Decision model
 
-All initiative ratings and readiness dimensions are fictional 1–5 inputs. The priority score is `(weighted mean − 1) × 25`, where risk contributes `6 − risk` and other criteria contribute their raw values. Weights are normalised by total weight. With default weights (35 value, 25 feasibility, 25 alignment, 15 inverse risk), the leading knowledge search initiative scores 90/100. Readiness is an equally weighted percentage of five maturity criteria. Neither score is a compliance or employment decision.
+All initiative ratings and readiness dimensions are fictional 1 to 5 inputs. The priority score is `(weighted mean − 1) × 25`, where risk contributes `6 − risk` and other criteria contribute their raw values. Weights are normalised by total weight. With default weights (35 value, 25 feasibility, 25 alignment, 15 inverse risk), the leading knowledge search initiative scores 90/100. Readiness is an equally weighted percentage of five maturity criteria. Neither score is a compliance or employment decision.
 
 Five governance checks are independent of ranking: owner, authorised data/access, privacy/security review, quality/rollback criteria and human oversight/training. All five must be marked complete before an initiative is eligible for **human pilot approval**, not deployment. The model never treats a high value score as automatic clearance.
 
@@ -105,4 +101,4 @@ This independent project was built with AI assistance. All fixtures, scores, bus
 
 ## Visual assets
 
-Project-specific vector artwork, SVG navigation icons, favicons and social preview graphics are maintained in the central [portfolio assets directory](https://github.com/liamwjeyre/liamwjeyre.github.io/tree/main/assets). The published project uses the sibling <code>../assets/</code> path on GitHub Pages; for a fully offline visual preview, place that directory alongside the cloned project folder (the application logic remains independent of the artwork).
+The artwork, icons and sharing images live in the [portfolio assets folder](https://github.com/liamwjeyre/liamwjeyre.github.io/tree/main/assets). For a local preview with the original styling, put that folder alongside this project so the relative `../assets/` paths work. The app logic does not need the artwork.
