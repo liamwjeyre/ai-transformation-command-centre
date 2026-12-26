@@ -22,14 +22,37 @@ const initiatives=[
 ];
 const defaults={value:35,feasibility:25,alignment:25,risk:15};
 const clamp=(x,min,max)=>Math.min(max,Math.max(min,x));
-function score(i,w=defaults){let total=Object.values(w).reduce((a,b)=>a+b,0);if(!total)return 0;return ((i.value*w.value+i.feasibility*w.feasibility+i.alignment*w.alignment+(6-i.risk)*w.risk)/total-1)*25;}
-function economics(i,scale=100){const handled=i.volume*i.eligible/100*clamp(i.adoption*scale/100,0,100)/100; const hours=handled*(i.before-i.after)/60;const gross=hours*12*i.cost;const spend=i.build+i.annual;const net=gross-spend;const monthly=gross/12-i.annual/12;return {handled,hours,gross,spend,net,roi:spend?net/spend*100:null,payback:monthly>0?i.build/monthly:null};}
+function score(i,w=defaults){let total=Object.values(w).reduce((a,b)=>a+b,0);
+  if(!total)return 0;
+  return ((i.value*w.value+i.feasibility*w.feasibility+i.alignment*w.alignment+(6-i.risk)*w.risk)/total-1)*25;
+}
+function economics(i,scale=100){const handled=i.volume*i.eligible/100*clamp(i.adoption*scale/100,0,100)/100;
+  const hours=handled*(i.before-i.after)/60;
+  const gross=hours*12*i.cost;
+  const spend=i.build+i.annual;
+  const net=gross-spend;
+  const monthly=gross/12-i.annual/12;
+  return {handled,hours,gross,spend,net,roi:spend?net/spend*100:null,payback:monthly>0?i.build/monthly:null};
+}
 function gate(i){const missing=gateNames.filter((_,idx)=>!i.gates[idx]);return {ready:missing.length===0,missing};}
 function readiness(d){return d.readiness.reduce((a,b)=>a+b,0)/(d.readiness.length*5)*100;}
 function rank(items,w=defaults){return [...items].sort((a,b)=>score(b,w)-score(a,w)||a.id.localeCompare(b.id));}
-function portfolio(items,scale=100){return items.reduce((a,i)=>{const e=economics(i,scale);a.hours+=e.hours;a.gross+=e.gross;a.spend+=e.spend;a.net+=e.net;return a;},{hours:0,gross:0,spend:0,net:0});}
+function portfolio(items,scale=100){return items.reduce((a,i)=>{const e=economics(i,scale);
+    a.hours+=e.hours;
+    a.gross+=e.gross;
+    a.spend+=e.spend;
+    a.net+=e.net;
+    return a;
+  },{hours:0,gross:0,spend:0,net:0});
+}
 function decision(i){return gate(i).ready?'Eligible for human pilot approval':'Hold — governance gaps';}
 function roadmap(items,w=defaults){return [30,60,90].map(days=>({days,items:rank(items.filter(i=>i.days===days),w)}));}
-function csv(items,w=defaults,scale=100){const fields=['ID','Initiative','Department','Owner','Priority score','Gate decision','Monthly capacity hours (scenario)','Year-one value (scenario EUR)','Year-one spend (EUR)','Year-one net capacity value (EUR)','Roadmap checkpoint','Pilot KPI'];const quote=x=>'"'+String(x??'').replace(/"/g,'""')+'"';return [fields,...rank(items,w).map(i=>{let e=economics(i,scale);return [i.id,i.name,i.dept,i.owner,score(i,w).toFixed(1),decision(i),e.hours.toFixed(1),e.gross.toFixed(2),e.spend.toFixed(2),e.net.toFixed(2),i.days,i.kpi]})].map(row=>row.map(quote).join(',')).join('\n');}
-const api={departments,criteria,gateNames,initiatives,defaults,score,economics,gate,readiness,rank,portfolio,decision,roadmap,csv};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.Transformation=api;
+function csv(items,w=defaults,scale=100){const fields=['ID','Initiative','Department','Owner','Priority score','Gate decision','Monthly capacity hours (scenario)','Year-one value (scenario EUR)','Year-one spend (EUR)','Year-one net capacity value (EUR)','Roadmap checkpoint','Pilot KPI'];
+  const quote=x=>'"'+String(x??'').replace(/"/g,'""')+'"';
+  return [fields,...rank(items,w).map(i=>{let e=economics(i,scale);
+    return [i.id,i.name,i.dept,i.owner,score(i,w).toFixed(1),decision(i),e.hours.toFixed(1),e.gross.toFixed(2),e.spend.toFixed(2),e.net.toFixed(2),i.days,i.kpi]})].map(row=>row.map(quote).join(',')).join('\n');
+}
+const api={departments,criteria,gateNames,initiatives,defaults,score,economics,gate,readiness,rank,portfolio,decision,roadmap,csv};
+if(typeof module!=='undefined'&&module.exports)module.exports=api;
+else root.Transformation=api;
 })(typeof window!=='undefined'?window:globalThis);
