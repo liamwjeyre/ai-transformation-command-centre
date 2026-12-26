@@ -5,6 +5,20 @@ Liam Worthington-Eyre | Independent, AI-assisted portfolio prototype
 
 [Open the interactive demonstration](https://liamwjeyre.github.io/ai-transformation-command-centre/)
 
+## Personal project case study
+
+[Read the full case study](https://liamwjeyre.github.io/ai-transformation-command-centre/case-study.html) · [Open the interactive prototype](https://liamwjeyre.github.io/ai-transformation-command-centre/)
+
+**Make AI adoption an accountable business transformation.**
+
+- **Business problem:** Useful ideas can remain isolated when there is no consistent way to assess value, readiness, risk or ownership. Equally, a high-potential initiative may be rolled out before teams, processes or controls are prepared.
+- **Experience informing the design:** I have developed eight internal AI-enabled solutions used across multiple lines of business at Shopify. This has shaped my interest in adoption beyond a single team. My previous experience covering multiple teams during staffing gaps and my postgraduate digital transformation studies inform the operating-model perspective. The lab is a proposed portfolio framework, not a claim that I have already owned an enterprise-wide transformation programme.
+- **Solution decision:** I separated weighted prioritisation from non-negotiable governance gates. A high score cannot bypass data, accountability, quality or oversight requirements. Readiness is evaluated as a team/process capability, while the roadmap connects baseline discovery, controlled pilot, training, review and a scale-or-stop decision.
+- **Enterprise implementation proposal:** Establish a cross-functional sponsor group, define ownership and collect use cases with baseline data and delivery hypotheses. Run a prioritisation and readiness workshop; identify dependencies, change champions, affected roles and control requirements. Use a 90-day staged roadmap to test a narrow initiative, support its users and reconcile quality, adoption and costs before a documented scale-or-stop decision.
+- **Success measures:** Adoption, Operational outcomes, Delivery readiness, Benefit realisation.
+
+**Prototype evidence (not production results):** The prototype models eight fictional initiatives in five departments. Three are initially eligible for human pilot review and five are held; 67.2% is the modelled average readiness. All scores, cost and capacity scenarios are synthetic and no deployment approval or realised outcome is represented.
+
 ## Business objective
 
 AI adoption programmes need to link opportunities to operational outcomes, accountable ownership, implementation readiness and risk controls. This original planning prototype simulates those decisions for eight fictional enterprise initiatives across five business areas. It represents the type of transformation operating model I am interested in applying to real enterprise challenges; it is not an employer system, production AI deployment or claim of achieved results.
